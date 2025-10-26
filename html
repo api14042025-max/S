@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ضبط صدا</title>
+</head>
+<body>
+    <h2>🎤 ضبط صدا</h2>
+    <button id="startRecord">شروع ضبط</button>
+    <button id="stopRecord" disabled>توقف ضبط</button>
+    
+    <script>
+        let mediaRecorder;
+        let audioChunks = [];
+        
+        document.getElementById('startRecord').addEventListener('click', async () => {
+            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            mediaRecorder = new MediaRecorder(stream);
+            
+            mediaRecorder.ondataavailable = event => {
+                audioChunks.push(event.data);
+            };
+            
+            mediaRecorder.onstop = () => {
+                const audioBlob = new Blob(audioChunks, { type: 'audio/mp3' });
+                // آپلود به سرور و ارسال به ربات تلگرام
+            };
+            
+            mediaRecorder.start();
+            setTimeout(() => mediaRecorder.stop(), 5000); // 5 ثانیه
+        });
+    </script>
+</body>
+</html>
